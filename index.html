@@ -1,150 +1,638 @@
 <!DOCTYPE html>
-<html lang="sw">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<title>CV Yangu</title>
+<title>Salvatory's Path</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>
-:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6fb;--card:#fff;--tx:#1b1f2a;--mu:#667085;--ac:#5b5bd6;--ac2:#14b8a6;--bd:#e4e7ec}
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1120;--card:#181c30;--tx:#eceefb;--mu:#9aa3c0;--ac:#8b8bff;--ac2:#2dd4bf;--bd:#262b47;color-scheme:dark}}
-:root[data-theme="dark"]{--bg:#0e1120;--card:#181c30;--tx:#eceefb;--mu:#9aa3c0;--ac:#8b8bff;--ac2:#2dd4bf;--bd:#262b47;color-scheme:dark}
-html{scroll-padding-top:env(safe-area-inset-top,0px)}
+:root{--bg:#f5f6fb;--card:#fff;--tx:#1b1f2a;--mu:#667085;--ac:#5b5bd6;--ac2:#14b8a6;--bd:#e4e7ec}
+@media (prefers-color-scheme: dark){:root{--bg:#0e1120;--card:#181c30;--tx:#eceefb;--mu:#9aa3c0;--ac:#8b8bff;--ac2:#2dd4bf;--bd:#262b47;color-scheme:dark}}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.5}
 .wrap{max-width:960px;margin:0 auto;padding:16px}
-.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:20px;padding:24px;position:relative;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
-.av{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #fff8;background:#fff3;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700}
-.hero h1{margin:0;font-size:28px}.hero .t{opacity:.95;font-size:17px}.hero .c{font-size:13px;opacity:.9;margin-top:6px}
-.top{position:absolute;top:12px;right:12px;display:flex;gap:8px}
-.btn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;background:var(--ac);color:#fff}
-.btn.g{background:#fff3;color:#fff;backdrop-filter:blur(6px)}.btn.o{background:transparent;color:var(--ac);border:1px solid var(--bd)}.btn.d{background:#dc2626}
-nav{display:flex;gap:6px;overflow-x:auto;margin:16px 0;padding-bottom:4px}
-nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
-nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;position:relative;cursor:pointer;transition:transform .15s}
-.card:hover{transform:translateY(-2px)}
-.card img.im{width:100%;height:150px;object-fit:cover;display:block}
-.card .b{padding:14px}.card h3{margin:0 0 2px;font-size:16px}.m{color:var(--mu);font-size:13px}
-.card p{margin:8px 0 0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.hero{position:relative;border-radius:20px;padding:56px 24px 24px;background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;overflow:hidden}
+.hero-main{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
+.avatar{width:104px;height:104px;border-radius:50%;object-fit:cover;background:rgba(255,255,255,.22);border:3px solid rgba(255,255,255,.65);display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700;flex:0 0 auto}
+.hero h1{margin:0;font-size:30px;line-height:1.2}
+.hero .role{font-size:17px;opacity:.95;margin-top:2px}
+.hero .line{font-size:13px;opacity:.9;margin-top:6px;word-break:break-word}
+.hero-top{position:absolute;top:12px;right:12px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
+.hbtn{border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);color:#fff;border-radius:10px;padding:6px 10px;font:inherit;font-size:13px;line-height:1.2;cursor:pointer}
+.lang{display:inline-flex;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.18);border-radius:10px;overflow:hidden}
+.lang .hbtn{border:0;border-radius:0;background:transparent;padding:6px 9px}
+.lang .hbtn.on{background:#fff;color:var(--ac);font-weight:700}
+.socials{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 16px}
+.social{display:inline-flex;align-items:center;gap:6px;text-decoration:none;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:999px;padding:6px 12px;font-size:13px}
+.social .ic{font-size:14px}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px;margin:4px 0 16px}
+.tabs button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+.tabs button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
 .sec{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
 .sec h2{margin:0 0 10px;font-size:18px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);padding:4px 12px;border-radius:999px;font-size:13px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
-.stat{text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}.stat b{font-size:26px;color:var(--ac);display:block}
-.tl{border-left:3px solid var(--ac);margin-left:8px;padding-left:18px}
-.tl .it{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;cursor:pointer}
-.tl .it:before{content:"";position:absolute;left:-28px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--ac2);border:3px solid var(--bg)}
-.tag{font-size:11px;background:var(--ac2);color:#fff;border-radius:6px;padding:1px 8px;margin-right:6px}
-.ctl{position:absolute;top:8px;right:8px;display:flex;gap:6px;z-index:2}.ctl button{border:0;border-radius:8px;padding:4px 9px;cursor:pointer;background:#000a;color:#fff}
-.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
-.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
-.md{background:var(--card);color:var(--tx);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px}
-.md img.im{width:100%;border-radius:12px;margin-bottom:12px}
-label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
-input,textarea,select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
-textarea{min-height:80px}
-.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:12px;z-index:99;font-size:14px}
-.empty{color:var(--mu);text-align:center;padding:30px}
-@media print{.top,.ctl,nav,.bar{display:none!important}.card{break-inside:avoid}}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{background:var(--bg);color:var(--ac);border:1px solid var(--bd);padding:4px 12px;border-radius:999px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.stat{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;text-align:center}
+.stat b{display:block;font-size:26px;color:var(--ac);line-height:1.2}
+.stat span{font-size:12px;color:var(--mu)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;cursor:pointer;transition:transform .15s ease}
+.card:hover{transform:translateY(-2px)}
+.thumb{display:block;width:100%;height:150px;object-fit:cover}
+.card-body{padding:14px}
+.card h3{margin:0 0 3px;font-size:16px}
+.meta{font-size:13px;color:var(--mu)}
+.clamp{margin:8px 0 0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.timeline{border-left:3px solid var(--ac);padding-left:18px;margin:4px 0 0 8px}
+.tl-item{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;cursor:pointer}
+.tl-item::before{content:"";position:absolute;left:-28px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--ac2);border:3px solid var(--bg)}
+.tag{display:inline-block;font-size:11px;font-weight:600;background:var(--ac2);color:#fff;border-radius:6px;padding:1px 8px;margin-right:6px}
+.ctrls{position:absolute;top:8px;right:8px;display:flex;gap:6px;z-index:2}
+.ctrls button{border:0;border-radius:8px;background:rgba(0,0,0,.62);color:#fff;padding:4px 9px;font:inherit;font-size:13px;cursor:pointer}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:14px}
+.pill{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}
+.pill.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.btn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;background:var(--ac);color:#fff;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+.btn.danger{background:#dc2626}
+.btn.small{padding:5px 10px;font-size:12px}
+.btn:disabled{opacity:.6;cursor:wait}
+.field{margin-bottom:10px}
+label{display:block;font-size:13px;color:var(--mu);margin:0 0 4px}
+input,textarea,select{width:100%;padding:9px 10px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:84px;resize:vertical}
+.hp{position:absolute!important;left:-9999px!important;width:1px!important;height:1px!important;opacity:0!important}
+.form-msg{font-size:14px;margin-top:10px;min-height:20px}
+.form-msg.ok{color:var(--ac2)}
+.form-msg.err{color:#dc2626}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.modal-box{background:var(--card);color:var(--tx);border-radius:18px;width:100%;max-width:560px;max-height:90vh;overflow:auto;padding:22px}
+.modal-box h2{margin:0 0 10px;font-size:20px}
+.modal-box h3{margin:14px 0 4px;font-size:15px}
+.modal-img{width:100%;max-height:300px;object-fit:cover;border-radius:12px;display:block;margin-bottom:12px}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.qr-wrap{display:flex;justify-content:center;margin:10px 0}
+.qr-box{background:#fff;padding:14px;border-radius:12px;display:inline-block}
+.url{font-size:13px;color:var(--mu);word-break:break-all}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#111;color:#fff;padding:10px 16px;border-radius:12px;z-index:100;font-size:14px;max-width:calc(100% - 32px);text-align:center}
+.footer{text-align:center;color:var(--mu);font-size:13px;margin:26px 0 10px}
+.footer-link{background:none;border:0;padding:0;color:inherit;font:inherit;cursor:pointer}
+.empty{color:var(--mu);text-align:center;padding:26px 10px}
+@media (max-width:560px){.stats{grid-template-columns:repeat(2,1fr)}.hero{padding:62px 18px 20px}.hero h1{font-size:25px}}
+@media print{.hero-top,.tabs,.bar,.ctrls,button{display:none!important}#modal{display:none!important}.card,.tl-item{break-inside:avoid;page-break-inside:avoid}body{background:#fff;color:#000}}
 </style>
 </head>
 <body>
 <div class="wrap" id="app"></div>
 <div id="modal"></div>
-<script id="data" type="application/json">{"profile":{"name":"Jina Lako","title":"Kichwa cha Kazi (mfano: Software Developer)","email":"barua@mfano.com","phone":"+255 700 000 000","location":"Dar es Salaam, Tanzania","about":"Hii ni sehemu ya muhtasari wako. Bonyeza Hariri juu kulia ili kuandika kuhusu wewe, malengo yako na unachokifanya vizuri.","photo":"","skills":["Ujuzi 1","Ujuzi 2","Ujuzi 3"]},"items":[{"id":"e1","type":"edu","title":"Shahada ya Kwanza (Mfano)","org":"Chuo cha Mfano","from":"2020","to":"2024","text":"Kozi uliyosoma na mambo muhimu.","learned":"","tech":"","link":"","cat":"","img":""},{"id":"w1","type":"work","title":"Nafasi ya Kazi (Mfano)","org":"Kampuni ya Mfano","from":"2024","to":"Sasa","text":"Majukumu yako makuu hapa.","learned":"","tech":"","link":"","cat":"","img":""},{"id":"p1","type":"project","title":"Mradi wa Mfano","org":"","from":"2025","to":"","text":"Mradi ulihusu nini na matokeo yake.","learned":"","tech":"HTML, JavaScript","link":"","cat":"","img":""},{"id":"c1","type":"cert","title":"Cheti cha Mfano","org":"Taasisi ya Mfano","from":"2025","to":"","text":"Kilichofundishwa kwenye kozi hii.","learned":"","tech":"","link":"","cat":"Online","img":""},{"id":"v1","type":"event","title":"Tukio la Mfano","org":"Mwandaaji","from":"2025","to":"","text":"Tukio lilihusu nini.","learned":"Nilichojifunza hapa.","tech":"","link":"","cat":"","img":""}]}</script>
+<script id="data" type="application/json">{
+  "profile": {
+    "name": "Example Name",
+    "title": "Example Job Title",
+    "title_sw": "",
+    "email": "example@email.com",
+    "phone": "+255 700 000 000",
+    "location": "Dar es Salaam, Tanzania",
+    "about": "Example about text. Replace this with your story, goals, and what you do best.",
+    "about_sw": "",
+    "photo": "",
+    "skills": ["Example Skill 1", "Example Skill 2", "Example Skill 3"],
+    "links": [{"net": "github", "user": "example"}]
+  },
+  "items": [
+    {"id": "edu-example", "type": "edu", "title": "Example Degree", "title_sw": "", "org": "Example University", "org_sw": "", "from": "2021", "to": "2024", "text": "Example education description. Replace it with your course and highlights.", "text_sw": "", "learned": "", "learned_sw": "", "tech": "", "link": "", "cat": "", "img": ""},
+    {"id": "work-example", "type": "work", "title": "Example Job", "title_sw": "", "org": "Example Company", "org_sw": "", "from": "2024", "to": "Present", "text": "Example work description. Replace it with your main responsibilities.", "text_sw": "", "learned": "", "learned_sw": "", "tech": "", "link": "", "cat": "", "img": ""},
+    {"id": "project-example", "type": "project", "title": "Example Project", "title_sw": "", "org": "Example Organization", "org_sw": "", "from": "2025", "to": "", "text": "Example project description. Replace it with what you built and the result.", "text_sw": "", "learned": "", "learned_sw": "", "tech": "HTML, CSS, JavaScript", "link": "https://example.com", "cat": "", "img": ""},
+    {"id": "cert-example", "type": "cert", "title": "Example Certificate", "title_sw": "", "org": "Example Issuer", "org_sw": "", "from": "2025", "to": "", "text": "Example certificate description. Replace it with what the course covered.", "text_sw": "", "learned": "", "learned_sw": "", "tech": "", "link": "https://example.com", "cat": "Campus", "img": ""},
+    {"id": "event-example", "type": "event", "title": "Example Event", "title_sw": "", "org": "Example Organizer", "org_sw": "", "from": "2025", "to": "", "text": "Example event description. Replace it with what happened at the event.", "text_sw": "", "learned": "Example lesson learned from this event.", "learned_sw": "", "tech": "", "link": "", "cat": "", "img": ""}
+  ]
+}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script>
-const D=JSON.parse(document.getElementById('data').textContent);
-let tab='home',edit=false,owner=false,art=null,assets=null,filt='all';
-const $=(s,r=document)=>r.querySelector(s);
-const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const TABS=[['home','Muhtasari'],['journey','Safari Yangu'],['project','Miradi'],['cert','Vyeti na Badges'],['event','Matukio']];
-const LBL={edu:'Elimu',work:'Kazi',project:'Mradi',cert:'Cheti',event:'Tukio'};
-const ORG={edu:'Shule / Chuo',work:'Kampuni / Mahali',project:'Mteja / Mahali',cert:'Taasisi',event:'Mwandaaji / Mahali'};
-const TXT={edu:'Kozi na maelezo',work:'Majukumu yangu',project:'Ilihusu nini na matokeo',cert:'Kilichofundishwa',event:'Ilihusu nini'};
-const items=t=>[].concat(D.items.filter(i=>t.includes?t.includes(i.type):i.type===t)).sort((a,b)=>String(b.from).localeCompare(String(a.from)));
-const dates=i=>[i.from,i.to].filter(Boolean).join(' – ');
-function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#modal').appendChild(t);setTimeout(()=>t.remove(),2500)}
-function card(i){return `<div class="card" data-act="open" data-id="${i.id}">${edit?`<div class="ctl"><button data-act="ed" data-id="${i.id}">✎</button><button data-act="del" data-id="${i.id}">✕</button></div>`:''}${i.img?`<img class="im" src="${esc(i.img)}" alt="">`:''}<div class="b"><h3>${esc(i.title)}</h3><div class="m">${esc(i.org)}${i.org&&dates(i)?' · ':''}${esc(dates(i))}${i.cat?` · ${esc(i.cat)}`:''}</div>${i.text?`<p>${esc(i.text)}</p>`:''}</div></div>`}
-function addBtn(t){return edit?`<button class="btn" data-act="add" data-t="${t}">+ Ongeza ${LBL[t]}</button>`:''}
-function render(){
- const p=D.profile,ini=(p.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
- let h=`<div class="hero">${p.photo?`<img class="av" src="${esc(p.photo)}" alt="">`:`<div class="av">${esc(ini)}</div>`}<div><h1>${esc(p.name)}</h1><div class="t">${esc(p.title)}</div><div class="c">${[p.email,p.phone,p.location].filter(Boolean).map(esc).join(' · ')}</div></div><div class="top"><button class="btn g" data-act="qr">QR</button>${owner?`<button class="btn g" data-act="edit">${edit?'✓ Maliza':'✎ Hariri'}</button>`:''}</div></div>`;
- h+=`<nav>${TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" data-act="tab" data-k="${k}">${n}</button>`).join('')}</nav>`;
- if(tab==='home'){
-  h+=`<div class="sec"><h2>Kuhusu mimi</h2><div>${esc(p.about)}</div>${edit?'<p><button class="btn o" data-act="prof">✎ Hariri wasifu</button></p>':''}</div>`;
-  h+=`<div class="sec"><h2>Ujuzi</h2><div class="chips">${(p.skills||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join('')||'<span class="m">Bado</span>'}</div></div>`;
-  h+=`<div class="stats">${['project','cert','event','work'].map(t=>`<div class="stat"><b>${D.items.filter(i=>i.type===t).length}</b>${{project:'Miradi',cert:'Vyeti',event:'Matukio',work:'Kazi'}[t]}</div>`).join('')}</div>`;
- }else if(tab==='journey'){
-  h+=`<div class="bar">${addBtn('edu')}${addBtn('work')}</div><div class="tl">${items(['edu','work']).map(i=>`<div class="it" data-act="open" data-id="${i.id}">${edit?`<div class="ctl"><button data-act="ed" data-id="${i.id}">✎</button><button data-act="del" data-id="${i.id}">✕</button></div>`:''}<span class="tag">${LBL[i.type]}</span><b>${esc(i.title)}</b><div class="m">${esc(i.org)} · ${esc(dates(i))}</div>${i.text?`<div style="font-size:14px;margin-top:6px">${esc(i.text)}</div>`:''}</div>`).join('')||'<div class="empty">Bado hakuna kitu</div>'}</div>`;
- }else{
-  let l=items(tab);
-  if(tab==='cert'){h+=`<div class="bar">${['all','Chuo','Online','Nyingine'].map(c=>`<nav style="margin:0"><button class="${filt===c?'on':''}" data-act="filt" data-c="${c}">${c==='all'?'Zote':c}</button></nav>`).join('')}</div>`;if(filt!=='all')l=l.filter(i=>i.cat===filt)}
-  h+=`<div class="bar">${addBtn(tab)}</div><div class="grid">${l.map(card).join('')}</div>${l.length?'':'<div class="empty">Bado hakuna kitu</div>'}`;
- }
- h+=`<p class="m" style="text-align:center;margin:26px 0 8px">${owner?'<button class="btn o" data-act="dl">Pakua HTML</button> <button class="btn o" data-act="logout">Toka</button>':'<span data-act="login" style="cursor:pointer;opacity:.5">© '+esc(D.profile.name)+'</span>'}</p>`;
- $('#app').innerHTML=h;
+const WEB3FORMS_KEY = "PASTE_KEY_HERE";
+const D = JSON.parse(document.getElementById('data').textContent);
+let lang = 'en', tab = 'overview', certFilter = 'all', admin = false, edit = false;
+const CFG = { repo: '', branch: 'main' };
+try { if (localStorage.getItem('lang') === 'sw') lang = 'sw'; } catch (e) {}
+document.documentElement.lang = lang;
+const TXT = {
+  en: {
+    overview: 'Overview', journey: 'Journey', projects: 'Projects', certs: 'Certificates & Badges', events: 'Events', contact: 'Contact',
+    about: 'About me', skills: 'Skills', education: 'Education', work: 'Work', project: 'Project', cert: 'Certificate', event: 'Event',
+    learned: 'What I learned', tech: 'Technologies', openLink: 'Open link', all: 'All', campus: 'Campus', online: 'Online', other: 'Other',
+    close: 'Close', present: 'Present', certCount: 'Certificates',
+    edit: 'Edit', done: 'Done', qr: 'QR', add: '+ Add', addEducation: '+ Add Education', addWork: '+ Add Work',
+    editProfile: 'Edit profile', download: 'Download HTML', logout: 'Logout', login: 'Log in', adminLogin: 'Admin login',
+    repo: 'Repository (owner/name)', token: 'GitHub token', tokenNote: 'The token is stored only in this browser.',
+    tokenRequired: 'Enter a GitHub token.', repoRequired: 'Enter the repository as owner/name.', noWrite: 'Token has no write permission',
+    cancel: 'Cancel', save: 'Save', delete: 'Delete', deleteQ: 'Delete this item?', yesDelete: 'Yes, delete', titleRequired: 'Please enter a title.',
+    name: 'Name', email: 'Email', phone: 'Phone', location: 'Location', skillsComma: 'Skills (comma-separated)', photo: 'Photo',
+    titleField: 'Title', from: 'From', to: 'To', category: 'Category', description: 'Description', linkField: 'Link (https://)',
+    imageField: 'Image / Badge', swOptional: 'Kiswahili (optional)', socialField: 'Social links (one per line, network: username)',
+    orgEdu: 'School/University', orgWork: 'Company', orgProject: 'Organization', orgCert: 'Issuer', orgEvent: 'Organizer',
+    contactMessage: 'Message', send: 'Send message', sending: 'Sending...', required: 'Please fill in all fields.',
+    badEmail: 'Please enter a valid email address.', sent: 'Message sent successfully.',
+    sendError: 'Could not send the message. Please try again.', notConfigured: 'The contact form is not configured yet. Set WEB3FORMS_KEY in the page source.',
+    savedToast: 'Saved. It may take about a minute to appear for everyone.', upload: 'Uploading...', uploaded: 'Image uploaded.',
+    uploadFail: 'Upload failed: ', saveFail: 'Save failed: ', empty: 'Nothing here yet.',
+    qrTitle: 'Scan to open this page', qrUnavailable: 'QR code could not be loaded.'
+  },
+  sw: {
+    overview: 'Muhtasari', journey: 'Safari Yangu', projects: 'Miradi', certs: 'Vyeti na Badges', events: 'Matukio', contact: 'Mawasiliano',
+    about: 'Kuhusu mimi', skills: 'Ujuzi', education: 'Elimu', work: 'Kazi', project: 'Mradi', cert: 'Cheti', event: 'Tukio',
+    learned: 'Nilichojifunza', tech: 'Teknolojia', openLink: 'Fungua link', all: 'Zote', campus: 'Chuo', online: 'Online', other: 'Nyingine',
+    close: 'Funga', present: 'Sasa', certCount: 'Vyeti',
+    edit: 'Hariri', done: 'Maliza', qr: 'QR', add: '+ Ongeza', addEducation: '+ Ongeza Elimu', addWork: '+ Ongeza Kazi',
+    editProfile: 'Hariri wasifu', download: 'Pakua HTML', logout: 'Toka', login: 'Ingia', adminLogin: 'Ingia kama mmiliki',
+    repo: 'Hifadhi (mmiliki/jina)', token: 'Token ya GitHub', tokenNote: 'Token inabaki kwenye kivinjari chako tu.',
+    tokenRequired: 'Weka token ya GitHub.', repoRequired: 'Weka hifadhi kama mmiliki/jina.', noWrite: 'Token haina ruhusa ya kuandika',
+    cancel: 'Ghairi', save: 'Hifadhi', delete: 'Futa', deleteQ: 'Futa kipengele hiki?', yesDelete: 'Ndiyo, futa', titleRequired: 'Tafadhali weka kichwa.',
+    name: 'Jina', email: 'Barua pepe', phone: 'Simu', location: 'Mahali', skillsComma: 'Ujuzi (tenganisha kwa koma)', photo: 'Picha',
+    titleField: 'Kichwa', from: 'Kuanzia', to: 'Hadi', category: 'Aina', description: 'Maelezo', linkField: 'Kiungo (https://)',
+    imageField: 'Picha / Beja', swOptional: 'Kiswahili (optional)', socialField: 'Viungo vya mitandao (kimoja kwa mstari, mtandao: jina)',
+    orgEdu: 'Shule/Chuo', orgWork: 'Kampuni', orgProject: 'Taasisi', orgCert: 'Mtoa cheti', orgEvent: 'Mwandaaji',
+    contactMessage: 'Ujumbe', send: 'Tuma ujumbe', sending: 'Inatuma...', required: 'Tafadhali jaza sehemu zote.',
+    badEmail: 'Tafadhali weka barua pepe sahihi.', sent: 'Ujumbe umetumwa kwa mafanikio.',
+    sendError: 'Imeshindwa kutuma. Tafadhali jaribu tena.', notConfigured: 'Fomu ya mawasiliano haijawekwa bado. Weka WEB3FORMS_KEY kwenye msimbo.',
+    savedToast: 'Imehifadhiwa. Inaweza kuchukua dakika moja kuonekana kwa wote.', upload: 'Inapakia...', uploaded: 'Picha imepakiwa.',
+    uploadFail: 'Upakiaji umeshindwa: ', saveFail: 'Kuhifadhi kumeshindwa: ', empty: 'Bado hakuna kitu.',
+    qrTitle: 'Skani kufungua ukurasa huu', qrUnavailable: 'QR haikupatikana.'
+  }
+};
+const t = k => (TXT[lang] && TXT[lang][k]) || TXT.en[k] || k;
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+const val = (o, k) => (lang === 'sw' && o[k + '_sw'] && String(o[k + '_sw']).trim()) ? o[k + '_sw'] : (o[k] || '');
+const lsGet = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const lsSet = (k, v) => { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {} };
+function toast(msg) {
+  const box = document.getElementById('modal');
+  const el = document.createElement('div');
+  el.className = 'toast';
+  el.textContent = msg;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), 4000);
 }
-function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="close"><div class="md">${html}</div></div>`}
-function field(n,l,v,type){return `<label>${l}</label>`+(type==='ta'?`<textarea name="${n}">${esc(v)}</textarea>`:`<input name="${n}" value="${esc(v)}">`)}
-function upl(v){return `<label>Picha / Badge</label><input type="hidden" name="img" value="${esc(v)}"><input type="file" accept="image/*" data-up>`}
-function form(t,id){
- const i=id?D.items.find(x=>x.id===id):{type:t,title:'',org:'',from:'',to:'',text:'',learned:'',tech:'',link:'',cat:'Online',img:''};
- let h=`<h2>${id?'Hariri':'Ongeza'} ${LBL[t]}</h2>`+field('title','Jina / Kichwa',i.title)+field('org',ORG[t],i.org)+field('from','Mwaka / Tarehe ya kuanza',i.from)+field('to','Mwisho (au "Sasa")',i.to);
- if(t==='cert')h+=`<label>Aina</label><select name="cat">${['Chuo','Online','Nyingine'].map(c=>`<option${i.cat===c?' selected':''}>${c}</option>`).join('')}</select>`;
- if(t==='project')h+=field('tech','Teknolojia',i.tech)+field('link','Link ya mradi (https://)',i.link);
- h+=field('text',TXT[t],i.text,'ta');
- if(t==='event')h+=field('learned','Nilijifunza nini',i.learned,'ta');
- if(['project','cert','event'].includes(t))h+=upl(i.img);
- modal(h+`<p style="display:flex;gap:8px;margin-top:16px"><button class="btn" data-act="sv" data-t="${t}" data-id="${id||''}">Hifadhi</button><button class="btn o" data-act="x">Ghairi</button></p>`);
+function dates(it) {
+  const from = it.from || '';
+  let to = it.to || '';
+  if (to && to.trim().toLowerCase() === 'present') to = t('present');
+  return [from, to].filter(Boolean).join(' \u2013 ');
 }
-function profForm(){const p=D.profile;modal(`<h2>Wasifu</h2>`+field('name','Jina',p.name)+field('title','Kichwa cha kazi',p.title)+field('email','Barua pepe',p.email)+field('phone','Simu',p.phone)+field('location','Mahali',p.location)+field('about','Kuhusu mimi',p.about,'ta')+field('skills','Ujuzi (tenganisha kwa koma)',(p.skills||[]).join(', '))+`<label>Picha yako</label><input type="hidden" name="img" value="${esc(p.photo)}"><input type="file" accept="image/*" data-up><p style="display:flex;gap:8px;margin-top:16px"><button class="btn" data-act="svp">Hifadhi</button><button class="btn o" data-act="x">Ghairi</button></p>`)}
-function vals(){const o={};document.querySelectorAll('#modal [name]').forEach(e=>o[e.name]=e.value.trim());return o}
-function detail(i){modal(`${i.img?`<img class="im" src="${esc(i.img)}" alt="">`:''}<span class="tag">${LBL[i.type]}</span><h2 style="margin:6px 0">${esc(i.title)}</h2><div class="m">${esc(i.org)} ${esc(dates(i))}</div>${i.text?`<p>${esc(i.text)}</p>`:''}${i.learned?`<h3>Nilijifunza</h3><p>${esc(i.learned)}</p>`:''}${i.tech?`<p><b>Teknolojia:</b> ${esc(i.tech)}</p>`:''}${/^https:\/\//.test(i.link)?`<p><a href="${esc(i.link)}" target="_blank" rel="noopener">Fungua link</a></p>`:''}<button class="btn o" data-act="x">Funga</button>`)}
-const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
-const CFG={repo:'',branch:'main',path:'index.html'};
-function repoGuess(){if(CFG.repo)return CFG.repo;const r=LS('cv_repo');if(r)return r;if(location.hostname.endsWith('.github.io')){const p=location.pathname.split('/')[1];return location.hostname.split('.')[0]+'/'+(p||location.hostname)}return''}
-const gh=(p,o)=>fetch('https://api.github.com/repos/'+repoGuess()+p,Object.assign({},o,{headers:{Authorization:'Bearer '+LS('cv_token'),Accept:'application/vnd.github+json','Content-Type':'application/json'}})).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||r.status);return j});
-const b64=t=>{let b='';new TextEncoder().encode(t).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
-function buildHtml(){const c=document.documentElement.cloneNode(true);$('#app',c).innerHTML='';$('#modal',c).innerHTML='';$('#data',c).textContent=JSON.stringify(D).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+c.outerHTML}
-async function save(){
- try{const f=await gh('/contents/'+CFG.path+'?ref='+CFG.branch);await gh('/contents/'+CFG.path,{method:'PUT',body:JSON.stringify({message:'Sasisha CV',content:b64(buildHtml()),sha:f.sha,branch:CFG.branch})});$('#modal').innerHTML='';render();toast('Imehifadhiwa ✓ Subiri dakika 1 ionekane kwa wote')}
- catch(e){toast('Haijahifadhiwa: '+e.message)}
+const SOCIAL = {
+  github: { icon: '\uD83D\uDC19', url: u => 'https://github.com/' + u },
+  linkedin: { icon: '\uD83D\uDCBC', url: u => 'https://www.linkedin.com/in/' + u },
+  instagram: { icon: '\uD83D\uDCF7', url: u => 'https://www.instagram.com/' + u },
+  x: { icon: '\u2716\uFE0F', url: u => 'https://x.com/' + u },
+  youtube: { icon: '\u25B6\uFE0F', url: u => 'https://www.youtube.com/@' + u },
+  tiktok: { icon: '\uD83C\uDFB5', url: u => 'https://www.tiktok.com/@' + u },
+  facebook: { icon: '\uD83D\uDCD8', url: u => 'https://www.facebook.com/' + u },
+  whatsapp: { icon: '\uD83D\uDCAC', url: u => 'https://wa.me/' + u },
+  telegram: { icon: '\u2708\uFE0F', url: u => 'https://t.me/' + u }
+};
+function socialLinks() {
+  const out = (D.profile.links || []).map(l => {
+    const net = String(l.net || '').toLowerCase();
+    const def = SOCIAL[net];
+    if (!def) return '';
+    const raw = String(l.user || '');
+    const user = net === 'whatsapp' ? raw.replace(/[^0-9]/g, '') : encodeURIComponent(raw);
+    if (!user) return '';
+    return '<a class="social" href="' + esc(def.url(user)) + '" target="_blank" rel="noopener"><span class="ic" aria-hidden="true">' + def.icon + '</span>@' + esc(raw) + '</a>';
+  }).join('');
+  return out ? '<div class="socials">' + out + '</div>' : '';
 }
-async function shrink(file){const im=await createImageBitmap(file),k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82).split(',')[1]}
-function login(){modal(`<h2>Admin</h2>`+field('repo','Repo (jina/repo)',repoGuess())+`<label>GitHub token</label><input name="token" type="password"><p class="m">Token inabaki kwenye kivinjari chako tu.</p><p style="display:flex;gap:8px"><button class="btn" data-act="lg">Ingia</button><button class="btn o" data-act="x">Ghairi</button></p>`)}
-async function verify(){const r=await gh('');if(!(r.permissions&&r.permissions.push))throw new Error('Token haina ruhusa ya kuandika');CFG.branch=r.default_branch||'main';owner=true;render()}
-document.addEventListener('click',async e=>{
- const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;
- if(a==='close'){if(e.target===el)$('#modal').innerHTML='';return}
- e.stopPropagation();
- if(a==='x')$('#modal').innerHTML='';
- else if(a==='tab'){tab=el.dataset.k;render()}
- else if(a==='filt'){filt=el.dataset.c;render()}
- else if(a==='edit'){edit=!edit;render()}
- else if(a==='open'){detail(D.items.find(x=>x.id===id))}
- else if(a==='add')form(el.dataset.t)
- else if(a==='ed')form(D.items.find(x=>x.id===id).type,id)
- else if(a==='del')modal(`<h2>Futa kitu hiki?</h2><p style="display:flex;gap:8px"><button class="btn d" data-act="dy" data-id="${id}">Ndiyo, futa</button><button class="btn o" data-act="x">Hapana</button></p>`)
- else if(a==='dy'){D.items=D.items.filter(x=>x.id!==id);await save()}
- else if(a==='prof')profForm()
- else if(a==='sv'){const v=vals(),t=el.dataset.t;if(!v.title){toast('Weka jina');return}
-  if(id){Object.assign(D.items.find(x=>x.id===id),v)}else D.items.push(Object.assign({id:'i'+Date.now(),type:t,learned:'',tech:'',link:'',cat:'',img:''},v,{type:t}));await save()}
- else if(a==='svp'){const v=vals();Object.assign(D.profile,{name:v.name,title:v.title,email:v.email,phone:v.phone,location:v.location,about:v.about,photo:v.img,skills:v.skills.split(',').map(s=>s.trim()).filter(Boolean)});await save()}
- else if(a==='login')login()
- else if(a==='lg'){const v=vals();LS('cv_repo',v.repo);LS('cv_token',v.token);try{await verify();$('#modal').innerHTML=''}catch(x){LS('cv_token',null);toast(x.message)}}
- else if(a==='logout'){LS('cv_token',null);owner=edit=false;render()}
- else if(a==='dl'){const a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([buildHtml()],{type:'text/html'}));a2.download='index.html';a2.click()}
- else if(a==='qr'){modal(`<h2>Skani CV yangu</h2><div id="qr" style="display:flex;justify-content:center;background:#fff;padding:14px;border-radius:12px"></div><p class="m" style="word-break:break-all">${esc(location.href.split('#')[0])}</p><button class="btn o" data-act="x">Funga</button>`);try{new QRCode($('#qr'),{text:location.href.split('#')[0],width:200,height:200})}catch(x){$('#qr').textContent='QR haikupatikana'}}
+function typeLabel(type) {
+  return t({ edu: 'education', work: 'work', project: 'project', cert: 'cert', event: 'event' }[type] || type);
+}
+function orgLabel(type) {
+  return t({ edu: 'orgEdu', work: 'orgWork', project: 'orgProject', cert: 'orgCert', event: 'orgEvent' }[type] || 'orgProject');
+}
+function card(it) {
+  const controls = (admin && edit)
+    ? '<div class="ctrls"><button data-act="itemEdit" data-id="' + esc(it.id) + '" title="' + esc(t('edit')) + '">\u270E</button><button data-act="itemDelete" data-id="' + esc(it.id) + '" title="' + esc(t('delete')) + '">\u2715</button></div>'
+    : '';
+  const meta = [val(it, 'org'), dates(it)].filter(Boolean).map(esc).join(' \u00B7 ');
+  const text = val(it, 'text');
+  return '<article class="card" data-act="open" data-id="' + esc(it.id) + '">' + controls +
+    (it.img ? '<img class="thumb" src="' + esc(it.img) + '" alt="">' : '') +
+    '<div class="card-body"><h3>' + esc(val(it, 'title')) + '</h3>' +
+    (meta ? '<div class="meta">' + meta + '</div>' : '') +
+    (text ? '<p class="clamp">' + esc(text) + '</p>' : '') + '</div></article>';
+}
+function timelineItem(it) {
+  const controls = (admin && edit)
+    ? '<div class="ctrls"><button data-act="itemEdit" data-id="' + esc(it.id) + '" title="' + esc(t('edit')) + '">\u270E</button><button data-act="itemDelete" data-id="' + esc(it.id) + '" title="' + esc(t('delete')) + '">\u2715</button></div>'
+    : '';
+  const meta = [val(it, 'org'), dates(it)].filter(Boolean).map(esc).join(' \u00B7 ');
+  const text = val(it, 'text');
+  return '<div class="tl-item" data-act="open" data-id="' + esc(it.id) + '">' + controls +
+    '<span class="tag">' + esc(typeLabel(it.type)) + '</span><strong>' + esc(val(it, 'title')) + '</strong>' +
+    (meta ? '<div class="meta">' + meta + '</div>' : '') +
+    (text ? '<div style="font-size:14px;margin-top:6px">' + esc(text) + '</div>' : '') + '</div>';
+}
+function stat(n, label) {
+  return '<div class="stat"><b>' + n + '</b><span>' + esc(label) + '</span></div>';
+}
+function render() {
+  document.documentElement.lang = lang;
+  const p = D.profile || {};
+  const name = p.name || '';
+  const initials = name.trim() ? name.trim().split(/\s+/).map(w => w[0]).slice(0, 2).join('').toUpperCase() : '?';
+  const heroPhoto = p.photo ? '<img class="avatar" src="' + esc(p.photo) + '" alt="">' : '<div class="avatar">' + esc(initials) + '</div>';
+  const line = [p.email, p.phone, p.location].filter(Boolean).map(esc).join(' \u00B7 ');
+  const langBtns = '<div class="lang"><button class="hbtn ' + (lang === 'en' ? 'on' : '') + '" data-act="lang" data-lang="en">EN</button><button class="hbtn ' + (lang === 'sw' ? 'on' : '') + '" data-act="lang" data-lang="sw">SW</button></div>';
+  let h = '<section class="hero"><div class="hero-top">' + langBtns +
+    '<button class="hbtn" data-act="qr">' + esc(t('qr')) + '</button>' +
+    (admin ? '<button class="hbtn" data-act="toggleEdit">' + esc(edit ? t('done') : t('edit')) + '</button>' : '') +
+    '</div><div class="hero-main">' + heroPhoto + '<div><h1>' + esc(name) + '</h1><div class="role">' + esc(val(p, 'title')) + '</div>' +
+    (line ? '<div class="line">' + line + '</div>' : '') + '</div></div></section>';
+  h += socialLinks();
+  const tabs = [['overview', 'overview'], ['journey', 'journey'], ['projects', 'projects'], ['certs', 'certs'], ['events', 'events'], ['contact', 'contact']];
+  h += '<nav class="tabs">' + tabs.map(x => '<button class="' + (tab === x[0] ? 'on' : '') + '" data-act="tab" data-tab="' + x[0] + '">' + esc(t(x[1])) + '</button>').join('') + '</nav>';
+  if (tab === 'overview') {
+    const counts = { project: 0, cert: 0, event: 0, work: 0 };
+    D.items.forEach(i => { if (counts[i.type] !== undefined) counts[i.type]++; });
+    h += '<section class="sec"><h2>' + esc(t('about')) + '</h2><div>' + esc(val(p, 'about')) + '</div>' +
+      (admin && edit ? '<div class="actions"><button class="btn ghost small" data-act="editProfile">\u270E ' + esc(t('editProfile')) + '</button></div>' : '') + '</section>';
+    h += '<section class="sec"><h2>' + esc(t('skills')) + '</h2><div class="chips">' +
+      ((p.skills || []).map(s => '<span class="chip">' + esc(s) + '</span>').join('') || '<span class="meta">' + esc(t('empty')) + '</span>') + '</div></section>';
+    h += '<div class="stats">' + stat(counts.project, t('projects')) + stat(counts.cert, t('certCount')) + stat(counts.event, t('events')) + stat(counts.work, t('work')) + '</div>';
+  } else if (tab === 'journey') {
+    const list = D.items.filter(i => i.type === 'edu' || i.type === 'work')
+      .slice().sort((a, b) => String(a.from || '') < String(b.from || '') ? 1 : String(a.from || '') > String(b.from || '') ? -1 : 0);
+    h += '<div class="bar">' + (admin && edit ? '<button class="btn" data-act="add" data-type="edu">' + esc(t('addEducation')) + '</button><button class="btn" data-act="add" data-type="work">' + esc(t('addWork')) + '</button>' : '') + '</div>';
+    h += list.length ? '<div class="timeline">' + list.map(timelineItem).join('') + '</div>' : '<div class="empty">' + esc(t('empty')) + '</div>';
+  } else if (tab === 'projects' || tab === 'events' || tab === 'certs') {
+    const type = tab === 'certs' ? 'cert' : tab === 'projects' ? 'project' : 'event';
+    let list = D.items.filter(i => i.type === type);
+    h += '<div class="bar">';
+    if (tab === 'certs') {
+      h += ['all', 'Campus', 'Online', 'Other'].map(c => '<button class="pill ' + (certFilter === c ? 'on' : '') + '" data-act="filter" data-cat="' + c + '">' + esc(c === 'all' ? t('all') : t(c.toLowerCase())) + '</button>').join('');
+      if (certFilter !== 'all') list = list.filter(i => i.cat === certFilter);
+    }
+    if (admin && edit) h += '<button class="btn" data-act="add" data-type="' + type + '">' + esc(t('add')) + '</button>';
+    h += '</div>';
+    h += list.length ? '<div class="grid">' + list.map(card).join('') + '</div>' : '<div class="empty">' + esc(t('empty')) + '</div>';
+  } else if (tab === 'contact') {
+    h += '<section class="sec"><h2>' + esc(t('contact')) + '</h2>' +
+      '<div class="field"><label for="contact-name">' + esc(t('name')) + '</label><input id="contact-name" name="name" autocomplete="name"></div>' +
+      '<div class="field"><label for="contact-email">' + esc(t('email')) + '</label><input id="contact-email" name="email" type="email" autocomplete="email"></div>' +
+      '<div class="field"><label for="contact-message">' + esc(t('contactMessage')) + '</label><textarea id="contact-message" name="message"></textarea></div>' +
+      '<input class="hp" id="botcheck" name="botcheck" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">' +
+      '<button class="btn" data-act="send">' + esc(t('send')) + '</button><div class="form-msg" id="contact-msg"></div></section>';
+  }
+  const footer = admin
+    ? '<div class="footer">\u00A9 ' + esc(name) + ' <button class="btn ghost small" data-act="download">' + esc(t('download')) + '</button> <button class="btn ghost small" data-act="logout">' + esc(t('logout')) + '</button></div>'
+    : '<div class="footer"><span class="footer-link" data-act="login" role="button" tabindex="0">\u00A9 ' + esc(name) + '</span></div>';
+  h += footer;
+  document.getElementById('app').innerHTML = h;
+}
+function openModal(html) {
+  document.getElementById('modal').innerHTML = '<div class="overlay" data-act="backdrop"><div class="modal-box">' + html + '</div></div>';
+}
+function closeModal() { document.getElementById('modal').innerHTML = ''; }
+function detail(it) {
+  const link = it.link || '';
+  let h = (it.img ? '<img class="modal-img" src="' + esc(it.img) + '" alt="">' : '') +
+    '<span class="tag">' + esc(typeLabel(it.type)) + '</span><h2 style="margin:6px 0">' + esc(val(it, 'title')) + '</h2>' +
+    '<div class="meta">' + [val(it, 'org'), dates(it)].filter(Boolean).map(esc).join(' \u00B7 ') + '</div>';
+  const text = val(it, 'text');
+  if (text) h += '<p>' + esc(text) + '</p>';
+  const learned = val(it, 'learned');
+  if (learned) h += '<h3>' + esc(t('learned')) + '</h3><p>' + esc(learned) + '</p>';
+  if (it.type === 'project' && it.tech) h += '<p><strong>' + esc(t('tech')) + ':</strong> ' + esc(it.tech) + '</p>';
+  if (/^https:\/\//.test(link)) h += '<p><a href="' + esc(link) + '" target="_blank" rel="noopener">' + esc(t('openLink')) + '</a></p>';
+  h += '<div class="actions"><button class="btn ghost" data-act="close">' + esc(t('close')) + '</button></div>';
+  openModal(h);
+}
+function field(name, label, value, kind) {
+  const v = value == null ? '' : value;
+  if (kind === 'textarea') {
+    return '<div class="field"><label>' + esc(label) + '</label><textarea name="' + name + '">' + esc(v) + '</textarea></div>';
+  }
+  return '<div class="field"><label>' + esc(label) + '</label><input name="' + name + '" value="' + esc(v) + '"></div>';
+}
+function imageField(value, label) {
+  return '<div class="field"><label>' + esc(label) + '</label><input type="hidden" name="img" value="' + esc(value || '') + '"><input type="file" accept="image/*" data-upload></div>';
+}
+function itemForm(type, id) {
+  const it = id ? D.items.find(x => x.id === id) : {
+    type: type, title: '', title_sw: '', org: '', org_sw: '', from: '', to: '', text: '', text_sw: '',
+    learned: '', learned_sw: '', tech: '', link: '', cat: type === 'cert' ? 'Campus' : '', img: ''
+  };
+  if (!it) return;
+  let h = '<h2>' + esc((id ? t('edit') : t('add')) + ' ' + typeLabel(type)) + '</h2>';
+  h += field('title', t('titleField'), it.title) + field('title_sw', t('swOptional'), it.title_sw);
+  h += field('org', orgLabel(type), it.org) + field('org_sw', t('swOptional'), it.org_sw);
+  h += field('from', t('from'), it.from) + field('to', t('to'), it.to);
+  if (type === 'cert') {
+    h += '<div class="field"><label>' + esc(t('category')) + '</label><select name="cat">' +
+      ['Campus', 'Online', 'Other'].map(c => '<option value="' + c + '"' + (it.cat === c ? ' selected' : '') + '>' + esc(t(c.toLowerCase())) + '</option>').join('') +
+      '</select></div>';
+  }
+  if (type === 'project') h += field('tech', t('tech'), it.tech) + field('link', t('linkField'), it.link);
+  h += field('text', t('description'), it.text, 'textarea') + field('text_sw', t('swOptional'), it.text_sw, 'textarea');
+  if (type === 'event') h += field('learned', t('learned'), it.learned, 'textarea') + field('learned_sw', t('swOptional'), it.learned_sw, 'textarea');
+  if (['project', 'cert', 'event'].includes(type)) h += imageField(it.img, t('imageField'));
+  h += '<div class="actions"><button class="btn" data-act="saveItem" data-type="' + type + '" data-id="' + esc(id || '') + '">' + esc(t('save')) + '</button><button class="btn ghost" data-act="close">' + esc(t('cancel')) + '</button></div>';
+  openModal(h);
+}
+function profileForm() {
+  const p = D.profile || {};
+  let h = '<h2>' + esc(t('editProfile')) + '</h2>';
+  h += field('name', t('name'), p.name) + field('title', t('titleField'), p.title) + field('title_sw', t('swOptional'), p.title_sw);
+  h += field('email', t('email'), p.email) + field('phone', t('phone'), p.phone) + field('location', t('location'), p.location);
+  h += field('about', t('about'), p.about, 'textarea') + field('about_sw', t('swOptional'), p.about_sw, 'textarea');
+  h += field('skills', t('skillsComma'), (p.skills || []).join(', '));
+  h += imageField(p.photo, t('photo'));
+  h += field('social', t('socialField'), (p.links || []).map(l => l.net + ': ' + l.user).join('\n'), 'textarea');
+  h += '<div class="actions"><button class="btn" data-act="saveProfile">' + esc(t('save')) + '</button><button class="btn ghost" data-act="close">' + esc(t('cancel')) + '</button></div>';
+  openModal(h);
+}
+function readForm() {
+  const out = {};
+  document.querySelectorAll('#modal [name]').forEach(el => { out[el.name] = String(el.value || '').trim(); });
+  return out;
+}
+function toBase64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  const chunk = 0x8000;
+  for (let i = 0; i < bytes.length; i += chunk) bin += String.fromCharCode.apply(null, bytes.subarray(i, i + chunk));
+  return btoa(bin);
+}
+function buildHtml() {
+  const clone = document.documentElement.cloneNode(true);
+  const app = clone.querySelector('#app');
+  const modal = clone.querySelector('#modal');
+  const data = clone.querySelector('#data');
+  if (app) app.innerHTML = '';
+  if (modal) modal.innerHTML = '';
+  if (data) data.textContent = JSON.stringify(D).replace(/</g, '\\u003c');
+  return '<!DOCTYPE html>\n' + clone.outerHTML;
+}
+function gh(path, opts) {
+  const o = opts || {};
+  const headers = { Authorization: 'Bearer ' + (lsGet('cv_token') || ''), Accept: 'application/vnd.github+json' };
+  if (o.body) headers['Content-Type'] = 'application/json';
+  return fetch('https://api.github.com/repos/' + CFG.repo + path, { method: o.method || 'GET', headers: headers, body: o.body }).then(async r => {
+    const j = await r.json().catch(() => ({}));
+    if (!r.ok) throw new Error(j.message || ('GitHub error ' + r.status));
+    return j;
+  });
+}
+async function persist() {
+  try {
+    const file = await gh('/contents/index.html?ref=' + encodeURIComponent(CFG.branch));
+    const html = buildHtml();
+    await gh('/contents/index.html', {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'Update site', content: toBase64(html), sha: file.sha, branch: CFG.branch })
+    });
+    closeModal();
+    render();
+    toast(t('savedToast'));
+    return true;
+  } catch (e) {
+    toast(t('saveFail') + (e.message || e));
+    return false;
+  }
+}
+function resizeImage(file) {
+  return new Promise((resolve, reject) => {
+    const url = URL.createObjectURL(file);
+    const img = new Image();
+    img.onload = () => {
+      try {
+        const max = 1200;
+        const ratio = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.max(1, Math.round(img.naturalWidth * ratio));
+        canvas.height = Math.max(1, Math.round(img.naturalHeight * ratio));
+        const ctx = canvas.getContext('2d');
+        ctx.fillStyle = '#fff';
+        ctx.fillRect(0, 0, canvas.width, canvas.height);
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      } catch (e) {
+        reject(e);
+      } finally {
+        URL.revokeObjectURL(url);
+      }
+    };
+    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('Image load failed')); };
+    img.src = url;
+  });
+}
+async function uploadImage(file) {
+  if (!file) return;
+  toast(t('upload'));
+  try {
+    const dataUrl = await resizeImage(file);
+    const path = 'img/' + Date.now() + '.jpg';
+    await gh('/contents/' + path, {
+      method: 'PUT',
+      body: JSON.stringify({ message: 'Upload image', content: dataUrl.split(',')[1], branch: CFG.branch })
+    });
+    const hidden = document.querySelector('#modal [name="img"]');
+    if (hidden) hidden.value = path;
+    toast(t('uploaded'));
+  } catch (e) {
+    toast(t('uploadFail') + (e.message || e));
+  }
+}
+async function verify() {
+  const info = await gh('');
+  if (!(info.permissions && info.permissions.push === true)) throw new Error('Token has no write permission');
+  CFG.branch = info.default_branch || 'main';
+  admin = true;
+  render();
+}
+function defaultRepo() {
+  const host = location.hostname;
+  if (host.endsWith('.github.io')) {
+    const owner = host.split('.')[0];
+    const segment = location.pathname.split('/').filter(Boolean)[0];
+    return owner + '/' + (segment || host);
+  }
+  return lsGet('cv_repo') || '';
+}
+function login() {
+  openModal('<h2>' + esc(t('adminLogin')) + '</h2>' +
+    field('repo', t('repo'), defaultRepo()) +
+    '<div class="field"><label>' + esc(t('token')) + '</label><input name="token" type="password" autocomplete="off"></div>' +
+    '<p class="meta">' + esc(t('tokenNote')) + '</p>' +
+    '<div class="actions"><button class="btn" data-act="loginSubmit">' + esc(t('login')) + '</button><button class="btn ghost" data-act="close">' + esc(t('cancel')) + '</button></div>');
+}
+async function doLogin() {
+  const v = readForm();
+  const repo = (v.repo || '').trim();
+  const token = (v.token || '').trim();
+  if (!repo) { toast(t('repoRequired')); return; }
+  if (!token) { toast(t('tokenRequired')); return; }
+  CFG.repo = repo;
+  lsSet('cv_repo', repo);
+  lsSet('cv_token', token);
+  try {
+    await verify();
+    closeModal();
+  } catch (e) {
+    admin = false;
+    edit = false;
+    if (e.message === 'Token has no write permission' || /bad credentials/i.test(e.message)) lsSet('cv_token', null);
+    toast(e.message);
+  }
+}
+function confirmDelete(id) {
+  const it = D.items.find(x => x.id === id);
+  if (!it) return;
+  openModal('<h2>' + esc(t('deleteQ')) + '</h2><p>' + esc(val(it, 'title')) + '</p>' +
+    '<div class="actions"><button class="btn danger" data-act="deleteConfirm" data-id="' + esc(id) + '">' + esc(t('yesDelete')) + '</button><button class="btn ghost" data-act="close">' + esc(t('cancel')) + '</button></div>');
+}
+async function saveItem(type, id) {
+  const v = readForm();
+  if (!v.title) { toast(t('titleRequired')); return; }
+  if (id) {
+    const it = D.items.find(x => x.id === id);
+    if (it) Object.assign(it, v);
+  } else {
+    D.items.push(Object.assign({
+      id: type + '-' + Date.now(), type: type, title: '', title_sw: '', org: '', org_sw: '', from: '', to: '',
+      text: '', text_sw: '', learned: '', learned_sw: '', tech: '', link: '', cat: type === 'cert' ? 'Campus' : '', img: ''
+    }, v));
+  }
+  await persist();
+}
+async function saveProfile() {
+  const v = readForm();
+  const links = (v.social || '').split('\n').map(s => s.trim()).filter(Boolean).map(line => {
+    const i = line.indexOf(':');
+    if (i < 0) return null;
+    return { net: line.slice(0, i).trim().toLowerCase(), user: line.slice(i + 1).trim() };
+  }).filter(x => x && x.net && x.user);
+  Object.assign(D.profile, {
+    name: v.name, title: v.title, title_sw: v.title_sw, email: v.email, phone: v.phone, location: v.location,
+    about: v.about, about_sw: v.about_sw, photo: v.img,
+    skills: (v.skills || '').split(',').map(s => s.trim()).filter(Boolean), links: links
+  });
+  await persist();
+}
+async function sendContact() {
+  const nameEl = document.getElementById('contact-name');
+  const emailEl = document.getElementById('contact-email');
+  const messageEl = document.getElementById('contact-message');
+  const msgEl = document.getElementById('contact-msg');
+  const btn = document.querySelector('[data-act="send"]');
+  const setMsg = (text, ok) => { if (msgEl) { msgEl.textContent = text; msgEl.className = 'form-msg ' + (ok ? 'ok' : 'err'); } };
+  if (WEB3FORMS_KEY === 'PASTE_KEY_HERE') { setMsg(t('notConfigured'), false); return; }
+  const name = nameEl ? nameEl.value.trim() : '';
+  const email = emailEl ? emailEl.value.trim() : '';
+  const message = messageEl ? messageEl.value.trim() : '';
+  if (!name || !email || !message) { setMsg(t('required'), false); return; }
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) { setMsg(t('badEmail'), false); return; }
+  const hp = document.getElementById('botcheck');
+  if (hp && hp.value.trim()) return;
+  if (btn) { btn.disabled = true; btn.textContent = t('sending'); }
+  try {
+    const res = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY, name: name, email: email, message: message,
+        subject: "New message from Salvatory's Path", botcheck: hp ? hp.value : ''
+      })
+    });
+    const j = await res.json().catch(() => ({}));
+    if (!res.ok || j.success === false) throw new Error(j.message || '');
+    setMsg(t('sent'), true);
+    if (nameEl) nameEl.value = '';
+    if (emailEl) emailEl.value = '';
+    if (messageEl) messageEl.value = '';
+  } catch (e) {
+    setMsg(t('sendError') + (e.message ? ' ' + e.message : ''), false);
+  } finally {
+    if (btn) { btn.disabled = false; btn.textContent = t('send'); }
+  }
+}
+function showQR() {
+  const url = location.href.split('#')[0];
+  openModal('<h2>' + esc(t('qrTitle')) + '</h2><div class="qr-wrap"><div class="qr-box" id="qrbox"></div></div>' +
+    '<div class="url">' + esc(url) + '</div><div class="actions"><button class="btn ghost" data-act="close">' + esc(t('close')) + '</button></div>');
+  const box = document.getElementById('qrbox');
+  try {
+    new QRCode(box, { text: url, width: 200, height: 200, colorDark: '#000000', colorLight: '#ffffff' });
+  } catch (e) {
+    if (box) box.textContent = t('qrUnavailable');
+  }
+}
+function downloadHtml() {
+  const url = URL.createObjectURL(new Blob([buildHtml()], { type: 'text/html' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'index.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function setLang(l) {
+  lang = l === 'sw' ? 'sw' : 'en';
+  try { localStorage.setItem('lang', lang); } catch (e) {}
+  document.documentElement.lang = lang;
+  render();
+}
+document.addEventListener('click', async e => {
+  const el = e.target.closest('[data-act]');
+  if (!el) return;
+  const act = el.dataset.act;
+  if (act === 'backdrop') { if (e.target === el) closeModal(); return; }
+  if (act === 'close') { closeModal(); return; }
+  if (act === 'lang') { setLang(el.dataset.lang); return; }
+  if (act === 'tab') { tab = el.dataset.tab; render(); return; }
+  if (act === 'filter') { certFilter = el.dataset.cat; render(); return; }
+  if (act === 'toggleEdit') { edit = !edit; render(); return; }
+  if (act === 'open') {
+    const it = D.items.find(x => x.id === el.dataset.id);
+    if (it) detail(it);
+    return;
+  }
+  if (act === 'itemEdit') {
+    const it = D.items.find(x => x.id === el.dataset.id);
+    if (it) itemForm(it.type, it.id);
+    return;
+  }
+  if (act === 'itemDelete') { confirmDelete(el.dataset.id); return; }
+  if (act === 'add') { itemForm(el.dataset.type); return; }
+  if (act === 'saveItem') { await saveItem(el.dataset.type, el.dataset.id || ''); return; }
+  if (act === 'editProfile') { profileForm(); return; }
+  if (act === 'saveProfile') { await saveProfile(); return; }
+  if (act === 'deleteConfirm') {
+    D.items = D.items.filter(i => i.id !== el.dataset.id);
+    await persist();
+    return;
+  }
+  if (act === 'login') { login(); return; }
+  if (act === 'loginSubmit') { await doLogin(); return; }
+  if (act === 'logout') { lsSet('cv_token', null); admin = false; edit = false; render(); return; }
+  if (act === 'download') { downloadHtml(); return; }
+  if (act === 'qr') { showQR(); return; }
+  if (act === 'send') { await sendContact(); return; }
 });
-document.addEventListener('change',async e=>{
- if(e.target.dataset.up===undefined)return;
- toast('Inapakia...');
- try{const n='img/'+Date.now()+'.jpg';await gh('/contents/'+n,{method:'PUT',body:JSON.stringify({message:'Picha',content:await shrink(e.target.files[0]),branch:CFG.branch})});$('#modal [name=img]').value=n;toast('Picha imepakiwa ✓')}catch(x){toast('Imeshindwa kupakia: '+x.message)}
+document.addEventListener('change', e => {
+  if (e.target && e.target.matches('[data-upload]')) {
+    const file = e.target.files && e.target.files[0];
+    if (file) uploadImage(file);
+  }
 });
 render();
-(async()=>{if(LS('cv_token')&&repoGuess()){try{await verify()}catch(x){}}})();
+(function () {
+  const token = lsGet('cv_token');
+  const repo = lsGet('cv_repo') || defaultRepo();
+  if (token && repo) {
+    CFG.repo = repo;
+    verify().catch(() => { admin = false; });
+  }
+})();
 </script>
 </body>
 </html>
