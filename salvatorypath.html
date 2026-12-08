@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<title>CV Yangu</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#f5f6fb;--card:#fff;--tx:#1b1f2a;--mu:#667085;--ac:#5b5bd6;--ac2:#14b8a6;--bd:#e4e7ec}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1120;--card:#181c30;--tx:#eceefb;--mu:#9aa3c0;--ac:#8b8bff;--ac2:#2dd4bf;--bd:#262b47;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1120;--card:#181c30;--tx:#eceefb;--mu:#9aa3c0;--ac:#8b8bff;--ac2:#2dd4bf;--bd:#262b47;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.wrap{max-width:960px;margin:0 auto;padding:16px}
+.hero{background:linear-gradient(135deg,var(--ac),var(--ac2));color:#fff;border-radius:20px;padding:24px;position:relative;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+.av{width:104px;height:104px;border-radius:50%;object-fit:cover;border:3px solid #fff8;background:#fff3;display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:700}
+.hero h1{margin:0;font-size:28px}.hero .t{opacity:.95;font-size:17px}.hero .c{font-size:13px;opacity:.9;margin-top:6px}
+.top{position:absolute;top:12px;right:12px;display:flex;gap:8px}
+.btn{border:0;border-radius:10px;padding:8px 14px;font:inherit;font-size:14px;cursor:pointer;background:var(--ac);color:#fff}
+.btn.g{background:#fff3;color:#fff;backdrop-filter:blur(6px)}.btn.o{background:transparent;color:var(--ac);border:1px solid var(--bd)}.btn.d{background:#dc2626}
+nav{display:flex;gap:6px;overflow-x:auto;margin:16px 0;padding-bottom:4px}
+nav button{white-space:nowrap;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:999px;padding:8px 16px;font:inherit;font-size:14px;cursor:pointer}
+nav button.on{background:var(--ac);color:#fff;border-color:var(--ac)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;overflow:hidden;position:relative;cursor:pointer;transition:transform .15s}
+.card:hover{transform:translateY(-2px)}
+.card img.im{width:100%;height:150px;object-fit:cover;display:block}
+.card .b{padding:14px}.card h3{margin:0 0 2px;font-size:16px}.m{color:var(--mu);font-size:13px}
+.card p{margin:8px 0 0;font-size:14px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sec{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:18px;margin-bottom:14px}
+.sec h2{margin:0 0 10px;font-size:18px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}.chip{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac);padding:4px 12px;border-radius:999px;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px}
+.stat{text-align:center;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:12px}.stat b{font-size:26px;color:var(--ac);display:block}
+.tl{border-left:3px solid var(--ac);margin-left:8px;padding-left:18px}
+.tl .it{position:relative;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;margin-bottom:12px;cursor:pointer}
+.tl .it:before{content:"";position:absolute;left:-28px;top:18px;width:13px;height:13px;border-radius:50%;background:var(--ac2);border:3px solid var(--bg)}
+.tag{font-size:11px;background:var(--ac2);color:#fff;border-radius:6px;padding:1px 8px;margin-right:6px}
+.ctl{position:absolute;top:8px;right:8px;display:flex;gap:6px;z-index:2}.ctl button{border:0;border-radius:8px;padding:4px 9px;cursor:pointer;background:#000a;color:#fff}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.ov{position:fixed;inset:0;background:#0009;display:flex;align-items:center;justify-content:center;padding:16px;z-index:50}
+.md{background:var(--card);color:var(--tx);border-radius:18px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:22px}
+.md img.im{width:100%;border-radius:12px;margin-bottom:12px}
+label{display:block;font-size:13px;color:var(--mu);margin:10px 0 3px}
+input,textarea,select{width:100%;padding:9px;border-radius:10px;border:1px solid var(--bd);background:var(--bg);color:var(--tx);font:inherit}
+textarea{min-height:80px}
+.toast{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom,0px));left:50%;transform:translateX(-50%);background:#111;color:#fff;padding:10px 18px;border-radius:12px;z-index:99;font-size:14px}
+.empty{color:var(--mu);text-align:center;padding:30px}
+@media print{.top,.ctl,nav,.bar{display:none!important}.card{break-inside:avoid}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div id="modal"></div>
+<script id="data" type="application/json">{"profile":{"name":"Jina Lako","title":"Kichwa cha Kazi (mfano: Software Developer)","email":"barua@mfano.com","phone":"+255 700 000 000","location":"Dar es Salaam, Tanzania","about":"Hii ni sehemu ya muhtasari wako. Bonyeza Hariri juu kulia ili kuandika kuhusu wewe, malengo yako na unachokifanya vizuri.","photo":"","skills":["Ujuzi 1","Ujuzi 2","Ujuzi 3"]},"items":[{"id":"e1","type":"edu","title":"Shahada ya Kwanza (Mfano)","org":"Chuo cha Mfano","from":"2020","to":"2024","text":"Kozi uliyosoma na mambo muhimu.","learned":"","tech":"","link":"","cat":"","img":""},{"id":"w1","type":"work","title":"Nafasi ya Kazi (Mfano)","org":"Kampuni ya Mfano","from":"2024","to":"Sasa","text":"Majukumu yako makuu hapa.","learned":"","tech":"","link":"","cat":"","img":""},{"id":"p1","type":"project","title":"Mradi wa Mfano","org":"","from":"2025","to":"","text":"Mradi ulihusu nini na matokeo yake.","learned":"","tech":"HTML, JavaScript","link":"","cat":"","img":""},{"id":"c1","type":"cert","title":"Cheti cha Mfano","org":"Taasisi ya Mfano","from":"2025","to":"","text":"Kilichofundishwa kwenye kozi hii.","learned":"","tech":"","link":"","cat":"Online","img":""},{"id":"v1","type":"event","title":"Tukio la Mfano","org":"Mwandaaji","from":"2025","to":"","text":"Tukio lilihusu nini.","learned":"Nilichojifunza hapa.","tech":"","link":"","cat":"","img":""}]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+const D=JSON.parse(document.getElementById('data').textContent);
+let tab='home',edit=false,owner=false,art=null,assets=null,filt='all';
+const $=(s,r=document)=>r.querySelector(s);
+const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const TABS=[['home','Muhtasari'],['journey','Safari Yangu'],['project','Miradi'],['cert','Vyeti na Badges'],['event','Matukio']];
+const LBL={edu:'Elimu',work:'Kazi',project:'Mradi',cert:'Cheti',event:'Tukio'};
+const ORG={edu:'Shule / Chuo',work:'Kampuni / Mahali',project:'Mteja / Mahali',cert:'Taasisi',event:'Mwandaaji / Mahali'};
+const TXT={edu:'Kozi na maelezo',work:'Majukumu yangu',project:'Ilihusu nini na matokeo',cert:'Kilichofundishwa',event:'Ilihusu nini'};
+const items=t=>[].concat(D.items.filter(i=>t.includes?t.includes(i.type):i.type===t)).sort((a,b)=>String(b.from).localeCompare(String(a.from)));
+const dates=i=>[i.from,i.to].filter(Boolean).join(' – ');
+function toast(m){const t=document.createElement('div');t.className='toast';t.textContent=m;$('#modal').appendChild(t);setTimeout(()=>t.remove(),2500)}
+function card(i){return `<div class="card" data-act="open" data-id="${i.id}">${edit?`<div class="ctl"><button data-act="ed" data-id="${i.id}">✎</button><button data-act="del" data-id="${i.id}">✕</button></div>`:''}${i.img?`<img class="im" src="${esc(i.img)}" alt="">`:''}<div class="b"><h3>${esc(i.title)}</h3><div class="m">${esc(i.org)}${i.org&&dates(i)?' · ':''}${esc(dates(i))}${i.cat?` · ${esc(i.cat)}`:''}</div>${i.text?`<p>${esc(i.text)}</p>`:''}</div></div>`}
+function addBtn(t){return edit?`<button class="btn" data-act="add" data-t="${t}">+ Ongeza ${LBL[t]}</button>`:''}
+function render(){
+ const p=D.profile,ini=(p.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase();
+ let h=`<div class="hero">${p.photo?`<img class="av" src="${esc(p.photo)}" alt="">`:`<div class="av">${esc(ini)}</div>`}<div><h1>${esc(p.name)}</h1><div class="t">${esc(p.title)}</div><div class="c">${[p.email,p.phone,p.location].filter(Boolean).map(esc).join(' · ')}</div></div><div class="top"><button class="btn g" data-act="qr">QR</button>${owner?`<button class="btn g" data-act="edit">${edit?'✓ Maliza':'✎ Hariri'}</button>`:''}</div></div>`;
+ h+=`<nav>${TABS.map(([k,n])=>`<button class="${tab===k?'on':''}" data-act="tab" data-k="${k}">${n}</button>`).join('')}</nav>`;
+ if(tab==='home'){
+  h+=`<div class="sec"><h2>Kuhusu mimi</h2><div>${esc(p.about)}</div>${edit?'<p><button class="btn o" data-act="prof">✎ Hariri wasifu</button></p>':''}</div>`;
+  h+=`<div class="sec"><h2>Ujuzi</h2><div class="chips">${(p.skills||[]).map(s=>`<span class="chip">${esc(s)}</span>`).join('')||'<span class="m">Bado</span>'}</div></div>`;
+  h+=`<div class="stats">${['project','cert','event','work'].map(t=>`<div class="stat"><b>${D.items.filter(i=>i.type===t).length}</b>${{project:'Miradi',cert:'Vyeti',event:'Matukio',work:'Kazi'}[t]}</div>`).join('')}</div>`;
+ }else if(tab==='journey'){
+  h+=`<div class="bar">${addBtn('edu')}${addBtn('work')}</div><div class="tl">${items(['edu','work']).map(i=>`<div class="it" data-act="open" data-id="${i.id}">${edit?`<div class="ctl"><button data-act="ed" data-id="${i.id}">✎</button><button data-act="del" data-id="${i.id}">✕</button></div>`:''}<span class="tag">${LBL[i.type]}</span><b>${esc(i.title)}</b><div class="m">${esc(i.org)} · ${esc(dates(i))}</div>${i.text?`<div style="font-size:14px;margin-top:6px">${esc(i.text)}</div>`:''}</div>`).join('')||'<div class="empty">Bado hakuna kitu</div>'}</div>`;
+ }else{
+  let l=items(tab);
+  if(tab==='cert'){h+=`<div class="bar">${['all','Chuo','Online','Nyingine'].map(c=>`<nav style="margin:0"><button class="${filt===c?'on':''}" data-act="filt" data-c="${c}">${c==='all'?'Zote':c}</button></nav>`).join('')}</div>`;if(filt!=='all')l=l.filter(i=>i.cat===filt)}
+  h+=`<div class="bar">${addBtn(tab)}</div><div class="grid">${l.map(card).join('')}</div>${l.length?'':'<div class="empty">Bado hakuna kitu</div>'}`;
+ }
+ h+=`<p class="m" style="text-align:center;margin:26px 0 8px">${owner?'<button class="btn o" data-act="dl">Pakua HTML</button> <button class="btn o" data-act="logout">Toka</button>':'<span data-act="login" style="cursor:pointer;opacity:.5">© '+esc(D.profile.name)+'</span>'}</p>`;
+ $('#app').innerHTML=h;
+}
+function modal(html){$('#modal').innerHTML=`<div class="ov" data-act="close"><div class="md">${html}</div></div>`}
+function field(n,l,v,type){return `<label>${l}</label>`+(type==='ta'?`<textarea name="${n}">${esc(v)}</textarea>`:`<input name="${n}" value="${esc(v)}">`)}
+function upl(v){return `<label>Picha / Badge</label><input type="hidden" name="img" value="${esc(v)}"><input type="file" accept="image/*" data-up>`}
+function form(t,id){
+ const i=id?D.items.find(x=>x.id===id):{type:t,title:'',org:'',from:'',to:'',text:'',learned:'',tech:'',link:'',cat:'Online',img:''};
+ let h=`<h2>${id?'Hariri':'Ongeza'} ${LBL[t]}</h2>`+field('title','Jina / Kichwa',i.title)+field('org',ORG[t],i.org)+field('from','Mwaka / Tarehe ya kuanza',i.from)+field('to','Mwisho (au "Sasa")',i.to);
+ if(t==='cert')h+=`<label>Aina</label><select name="cat">${['Chuo','Online','Nyingine'].map(c=>`<option${i.cat===c?' selected':''}>${c}</option>`).join('')}</select>`;
+ if(t==='project')h+=field('tech','Teknolojia',i.tech)+field('link','Link ya mradi (https://)',i.link);
+ h+=field('text',TXT[t],i.text,'ta');
+ if(t==='event')h+=field('learned','Nilijifunza nini',i.learned,'ta');
+ if(['project','cert','event'].includes(t))h+=upl(i.img);
+ modal(h+`<p style="display:flex;gap:8px;margin-top:16px"><button class="btn" data-act="sv" data-t="${t}" data-id="${id||''}">Hifadhi</button><button class="btn o" data-act="x">Ghairi</button></p>`);
+}
+function profForm(){const p=D.profile;modal(`<h2>Wasifu</h2>`+field('name','Jina',p.name)+field('title','Kichwa cha kazi',p.title)+field('email','Barua pepe',p.email)+field('phone','Simu',p.phone)+field('location','Mahali',p.location)+field('about','Kuhusu mimi',p.about,'ta')+field('skills','Ujuzi (tenganisha kwa koma)',(p.skills||[]).join(', '))+`<label>Picha yako</label><input type="hidden" name="img" value="${esc(p.photo)}"><input type="file" accept="image/*" data-up><p style="display:flex;gap:8px;margin-top:16px"><button class="btn" data-act="svp">Hifadhi</button><button class="btn o" data-act="x">Ghairi</button></p>`)}
+function vals(){const o={};document.querySelectorAll('#modal [name]').forEach(e=>o[e.name]=e.value.trim());return o}
+function detail(i){modal(`${i.img?`<img class="im" src="${esc(i.img)}" alt="">`:''}<span class="tag">${LBL[i.type]}</span><h2 style="margin:6px 0">${esc(i.title)}</h2><div class="m">${esc(i.org)} ${esc(dates(i))}</div>${i.text?`<p>${esc(i.text)}</p>`:''}${i.learned?`<h3>Nilijifunza</h3><p>${esc(i.learned)}</p>`:''}${i.tech?`<p><b>Teknolojia:</b> ${esc(i.tech)}</p>`:''}${/^https:\/\//.test(i.link)?`<p><a href="${esc(i.link)}" target="_blank" rel="noopener">Fungua link</a></p>`:''}<button class="btn o" data-act="x">Funga</button>`)}
+const LS=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);v===null?localStorage.removeItem(k):localStorage.setItem(k,v)}catch(e){return null}};
+const CFG={repo:'',branch:'main',path:'index.html'};
+function repoGuess(){if(CFG.repo)return CFG.repo;const r=LS('cv_repo');if(r)return r;if(location.hostname.endsWith('.github.io')){const p=location.pathname.split('/')[1];return location.hostname.split('.')[0]+'/'+(p||location.hostname)}return''}
+const gh=(p,o)=>fetch('https://api.github.com/repos/'+repoGuess()+p,Object.assign({},o,{headers:{Authorization:'Bearer '+LS('cv_token'),Accept:'application/vnd.github+json','Content-Type':'application/json'}})).then(async r=>{const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.message||r.status);return j});
+const b64=t=>{let b='';new TextEncoder().encode(t).forEach(x=>b+=String.fromCharCode(x));return btoa(b)};
+function buildHtml(){const c=document.documentElement.cloneNode(true);$('#app',c).innerHTML='';$('#modal',c).innerHTML='';$('#data',c).textContent=JSON.stringify(D).replace(/</g,'\\u003c');return '<!DOCTYPE html>\n'+c.outerHTML}
+async function save(){
+ try{const f=await gh('/contents/'+CFG.path+'?ref='+CFG.branch);await gh('/contents/'+CFG.path,{method:'PUT',body:JSON.stringify({message:'Sasisha CV',content:b64(buildHtml()),sha:f.sha,branch:CFG.branch})});$('#modal').innerHTML='';render();toast('Imehifadhiwa ✓ Subiri dakika 1 ionekane kwa wote')}
+ catch(e){toast('Haijahifadhiwa: '+e.message)}
+}
+async function shrink(file){const im=await createImageBitmap(file),k=Math.min(1,1200/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(im,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82).split(',')[1]}
+function login(){modal(`<h2>Admin</h2>`+field('repo','Repo (jina/repo)',repoGuess())+`<label>GitHub token</label><input name="token" type="password"><p class="m">Token inabaki kwenye kivinjari chako tu.</p><p style="display:flex;gap:8px"><button class="btn" data-act="lg">Ingia</button><button class="btn o" data-act="x">Ghairi</button></p>`)}
+async function verify(){const r=await gh('');if(!(r.permissions&&r.permissions.push))throw new Error('Token haina ruhusa ya kuandika');CFG.branch=r.default_branch||'main';owner=true;render()}
+document.addEventListener('click',async e=>{
+ const el=e.target.closest('[data-act]');if(!el)return;const a=el.dataset.act,id=el.dataset.id;
+ if(a==='close'){if(e.target===el)$('#modal').innerHTML='';return}
+ e.stopPropagation();
+ if(a==='x')$('#modal').innerHTML='';
+ else if(a==='tab'){tab=el.dataset.k;render()}
+ else if(a==='filt'){filt=el.dataset.c;render()}
+ else if(a==='edit'){edit=!edit;render()}
+ else if(a==='open'){detail(D.items.find(x=>x.id===id))}
+ else if(a==='add')form(el.dataset.t)
+ else if(a==='ed')form(D.items.find(x=>x.id===id).type,id)
+ else if(a==='del')modal(`<h2>Futa kitu hiki?</h2><p style="display:flex;gap:8px"><button class="btn d" data-act="dy" data-id="${id}">Ndiyo, futa</button><button class="btn o" data-act="x">Hapana</button></p>`)
+ else if(a==='dy'){D.items=D.items.filter(x=>x.id!==id);await save()}
+ else if(a==='prof')profForm()
+ else if(a==='sv'){const v=vals(),t=el.dataset.t;if(!v.title){toast('Weka jina');return}
+  if(id){Object.assign(D.items.find(x=>x.id===id),v)}else D.items.push(Object.assign({id:'i'+Date.now(),type:t,learned:'',tech:'',link:'',cat:'',img:''},v,{type:t}));await save()}
+ else if(a==='svp'){const v=vals();Object.assign(D.profile,{name:v.name,title:v.title,email:v.email,phone:v.phone,location:v.location,about:v.about,photo:v.img,skills:v.skills.split(',').map(s=>s.trim()).filter(Boolean)});await save()}
+ else if(a==='login')login()
+ else if(a==='lg'){const v=vals();LS('cv_repo',v.repo);LS('cv_token',v.token);try{await verify();$('#modal').innerHTML=''}catch(x){LS('cv_token',null);toast(x.message)}}
+ else if(a==='logout'){LS('cv_token',null);owner=edit=false;render()}
+ else if(a==='dl'){const a2=document.createElement('a');a2.href=URL.createObjectURL(new Blob([buildHtml()],{type:'text/html'}));a2.download='index.html';a2.click()}
+ else if(a==='qr'){modal(`<h2>Skani CV yangu</h2><div id="qr" style="display:flex;justify-content:center;background:#fff;padding:14px;border-radius:12px"></div><p class="m" style="word-break:break-all">${esc(location.href.split('#')[0])}</p><button class="btn o" data-act="x">Funga</button>`);try{new QRCode($('#qr'),{text:location.href.split('#')[0],width:200,height:200})}catch(x){$('#qr').textContent='QR haikupatikana'}}
+});
+document.addEventListener('change',async e=>{
+ if(e.target.dataset.up===undefined)return;
+ toast('Inapakia...');
+ try{const n='img/'+Date.now()+'.jpg';await gh('/contents/'+n,{method:'PUT',body:JSON.stringify({message:'Picha',content:await shrink(e.target.files[0]),branch:CFG.branch})});$('#modal [name=img]').value=n;toast('Picha imepakiwa ✓')}catch(x){toast('Imeshindwa kupakia: '+x.message)}
+});
+render();
+(async()=>{if(LS('cv_token')&&repoGuess()){try{await verify()}catch(x){}}})();
+</script>
+</body>
+</html>
