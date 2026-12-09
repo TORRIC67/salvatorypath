@@ -502,7 +502,6 @@ async function sendContact() {
   const msgEl = document.getElementById('contact-msg');
   const btn = document.querySelector('[data-act="send"]');
   const setMsg = (text, ok) => { if (msgEl) { msgEl.textContent = text; msgEl.className = 'form-msg ' + (ok ? 'ok' : 'err'); } };
-  if (WEB3FORMS_KEY === '4374b8f2-4625-40a6-9bb5-855850db74a8') { setMsg(t('notConfigured'), false); return; }
   const name = nameEl ? nameEl.value.trim() : '';
   const email = emailEl ? emailEl.value.trim() : '';
   const message = messageEl ? messageEl.value.trim() : '';
